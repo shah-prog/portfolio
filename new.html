@@ -1,0 +1,1079 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tania Shah – Cybersecurity Portfolio</title>
+<meta name="claude:search" content="Portfolio website of Tania Shah, a recently graduated BS Computer Science student focused on cybersecurity. Shows a Wazuh SIEM project, Wireshark packet analysis, Shodan passive reconnaissance, SQL and SQL injection learning, security tools and contact details. Includes a redacted headline reveal, a mock security alert panel, screenshot carousels, and live password and SQL injection demos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;family=Instrument+Sans:wght@400;600&amp;display=swap">
+
+<style>
+
+
+
+/* Fix primary button contrast in dark mode */
+body.dark-mode .btn.p {
+  background: var(--acc);
+  color: #151321;
+  border-color: var(--acc);
+}
+
+body.dark-mode .btn.p:hover {
+  background: var(--neon);
+  color: #151321;
+  border-color: var(--neon);
+}
+
+/* Keep footer primary button as-is */
+body.dark-mode footer .btn.p {
+  background: var(--acc);
+  color: #fff;
+  border-color: var(--acc);
+}
+/* ---------- Theme colours (Light Purple & White) ---------- */
+:root {
+  --bg: #F6F2FF;
+  --surface: #FFFFFF;
+  --ink: #24193D;
+  --mute: #65597D;
+  --line: #E2D9F3;
+  --acc: #7C5CFA;
+  --accbg: #EDE7FF;
+  --neon: #A855F7;
+  --neon-soft: rgba(168, 85, 247, 0.36);
+  --neon-outer: rgba(124, 92, 250, 0.24);
+  --alert: #E5322D;
+  --warn: #E08A00;
+  --ok: #2E9E5B;
+  --bar: #24193D;
+  --panel: #21153B;
+  --panelink: #F4F0FF;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Dark Mode */
+body.dark-mode {
+    --bg: #151321;
+    --surface: #211E32;
+    --ink: #F5F3FF;
+    --mute: #C5BED6;
+    --line: #39314F;
+    --acc: #A78BFA;
+    --accbg: #30264A;
+    --neon: #C084FC;
+    --neon-soft: rgba(192, 132, 252, 0.36);
+    --neon-outer: rgba(167, 139, 250, 0.24);
+    --bar: #080711;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    --bg: #151321;
+
+    --bar: #080711;
+}
+
+/* Fix white button in dark mode */   
+body.dark-mode footer .btn.p {
+    background: var(--acc);
+    color: #fff;
+    border-color: var(--acc);
+}
+
+.theme-toggle {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+}
+
+.theme-toggle:hover {
+    border-color: var(--acc);
+    color: var(--acc);
+}
+
+body.dark-mode .card:hover,
+body.dark-mode .feat:hover,
+body.dark-mode details:hover,
+body.dark-mode figure:hover {
+    background: #29243D;
+}
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.11), transparent 36%),
+    radial-gradient(circle at 90% 18%, rgba(124, 92, 250, 0.10), transparent 34%),
+    var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.65 "Instrument Sans", system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  line-height: 1.08;
+  margin: 0;
+}
+
+a { color: var(--acc); transition: color .2s ease, transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease; }
+:focus-visible { outline: 3px solid var(--neon); outline-offset: 3px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- Navigation ---------- */
+nav {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 20px 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font: 800 20px "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.01em;
+}
+
+nav a { color: var(--ink); text-decoration: none; padding: 4px 2px; position: relative; }
+nav a:hover, nav a.on { color: var(--acc); }
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--acc), var(--neon));
+  transition: width .22s ease;
+}
+nav a:hover::after, nav a.on::after { width: 100%; }
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid var(--acc);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 40px;
+  align-items: center;
+  padding: 28px 0 40px;
+}
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 24px; } }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accbg);
+  color: var(--acc);
+  border: 1px solid rgba(124, 92, 250, 0.24);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  margin-bottom: 18px;
+}
+
+h1 { font-size: clamp(36px, 5.5vw, 62px); font-weight: 800; letter-spacing: -.028em; }
+
+/* Redacted reveal */
+.rd { position: relative; display: inline-block; cursor: pointer; white-space: nowrap; }
+.rd::after {
+  content: "";
+  position: absolute;
+  inset: .1em -.06em .06em -.06em;
+  background: var(--bar);
+  border-radius: 4px;
+  transform-origin: right;
+  transition: transform .7s cubic-bezier(.7, 0, .2, 1) var(--d, 0s);
+}
+.rd.open::after { transform: scaleX(0); }
+
+.lead { font-size: 18px; max-width: 48ch; margin: 20px 0 0; color: var(--ink); }
+.hint { color: var(--mute); font-size: 13.5px; margin: 14px 0 0; }
+
+.proof {
+  display: flex;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+.proof b { color: var(--ink); font: 800 22px "Bricolage Grotesque", sans-serif; margin-right: 4px; }
+
+.links { display: flex; gap: 6px 20px; flex-wrap: wrap; margin: 14px 0 0; font-size: 15px; font-weight: 600; }
+
+/* ---------- Buttons ---------- */
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+  font: inherit;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--neon);
+  box-shadow: 0 0 14px var(--neon-soft), 0 8px 20px -10px rgba(36, 25, 61, 0.35);
+}
+.btn.p { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.btn.p:hover {
+  background: var(--acc);
+  border-color: var(--neon);
+  color: #FFFFFF;
+  box-shadow: 0 0 18px var(--neon-soft), 0 10px 22px -10px rgba(241, 241, 244, 0.993);
+}
+.btn.safe-active {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #FFFFFF;
+}
+
+/* ---------- Mock SIEM panel ---------- */
+.siem {
+  background: linear-gradient(180deg, #2B1B4E, var(--panel));
+  color: var(--panelink);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 24px 54px -20px rgba(33, 21, 59, 0.58);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.siem:hover {
+  transform: translateY(-3px);
+  border-color: #C084FC;
+  box-shadow:
+    0 0 16px rgba(192, 132, 252, 0.42),
+    0 0 34px rgba(124, 92, 250, 0.28),
+    0 24px 50px -20px rgba(33, 21, 59, 0.65);
+}
+.siem h3 {
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.live { font: 600 13px "Instrument Sans"; color: #4CC98A; display: flex; gap: 6px; align-items: center; }
+.live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4CC98A;
+  animation: p 1.6s infinite;
+}
+@keyframes p { 50% { opacity: .25; } }
+
+.al {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 8px;
+  margin: 0 -8px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 8px;
+  font-size: 14.5px;
+  transition: background .18s ease;
+}
+a.al { color: inherit; text-decoration: none; cursor: pointer; }
+.al:hover { background: rgba(192, 132, 252, 0.12); }
+.lv {
+  font-weight: 800;
+  font-size: 13px;
+  min-width: 30px;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 6px;
+  color: #0D1B2A;
+}
+.hi { background: #FF6B64; }
+.md { background: #F5A83A; }
+.lo { background: #4CC98A; }
+.al small { color: #C2B4DF; display: block; font-size: 12.5px; line-height: 1.3; }
+.panelnote { margin: 12px 0 0; font-size: 12.5px; color: #C2B4DF; }
+
+.sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.sum div { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; padding: 10px; font-size: 12.5px; color: #C2B4DF; }
+.sum strong { display: block; font: 800 24px "Bricolage Grotesque"; color: #fff; }
+
+/* ---------- Sections ---------- */
+section { padding: 64px 0; border-top: 1px solid var(--line); }
+
+h2 {
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 800;
+  margin-bottom: 10px;
+  padding-left: 16px;
+  border-left: 6px solid var(--acc);
+}
+.sub { color: var(--mute); max-width: 62ch; margin: 0 0 32px 22px; }
+
+/* ---------- Cards and tags ---------- */
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 26px -22px rgba(36, 25, 61, 0.35);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  background: #FCF9FF;
+  border-color: var(--neon);
+  box-shadow:
+    0 0 14px var(--neon-soft),
+    0 0 28px var(--neon-outer),
+    0 14px 28px -18px rgba(36, 25, 61, 0.4);
+}
+.card h3 { font-size: 21px; margin-bottom: 12px; }
+.card p { margin: 0 0 10px; }
+
+.tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag {
+  background: var(--accbg);
+  color: var(--ink);
+  border: 1px solid rgba(124, 92, 250, 0.18);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.card:hover .tag, .feat:hover .tag { border-color: rgba(168, 85, 247, 0.35); }
+
+/* ---------- Featured project ---------- */
+.feat {
+  background: var(--surface);
+  border: 2px solid var(--acc);
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 18px;
+  box-shadow: 0 18px 40px -26px rgba(124, 92, 250, 0.35);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.feat:hover {
+  transform: translateY(-4px);
+  background: #FCF9FF;
+  border-color: var(--neon);
+  box-shadow:
+    0 0 16px var(--neon-soft),
+    0 0 36px var(--neon-outer),
+    0 18px 36px -20px rgba(36, 25, 61, 0.42);
+}
+.feat .badge { margin-bottom: 12px; }
+.feat h3 { font-size: 30px; margin-bottom: 10px; }
+
+.cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 20px; }
+.cols h4 { margin: 0 0 6px; font: 800 16px "Bricolage Grotesque"; color: var(--acc); }
+.cols p, .cols ul { margin: 0; font-size: 15.5px; padding-left: 0; list-style: none; }
+.cols li { padding: 3px 0 3px 18px; position: relative; }
+.cols li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 800; }
+
+/* ---------- Expandable projects ---------- */
+details {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+details:hover {
+  transform: translateY(-2px);
+  background: #FCF9FF;
+  border-color: var(--neon);
+  box-shadow:
+    0 0 14px var(--neon-soft),
+    0 0 26px var(--neon-outer),
+    0 12px 26px -20px rgba(36, 25, 61, 0.38);
+}
+details[open] {
+  border-color: var(--acc);
+  box-shadow: 0 12px 28px -22px rgba(124, 92, 250, 0.35);
+}
+details[open]:hover {
+  border-color: var(--neon);
+  box-shadow:
+    0 0 16px var(--neon-soft),
+    0 0 32px var(--neon-outer);
+}
+summary {
+  cursor: pointer;
+  padding: 20px 24px;
+  font: 800 21px "Bricolage Grotesque", sans-serif;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+summary::-webkit-details-marker { display: none; }
+summary small { display: block; font: 400 15px "Instrument Sans", sans-serif; color: var(--mute); margin-top: 3px; }
+summary::after { content: "+"; font-size: 28px; color: var(--acc); transition: transform .25s; }
+details[open] summary::after { transform: rotate(45deg); }
+details .cols { padding: 0 24px 24px; margin: 0; }
+
+/* ---------- Demos ---------- */
+input[type=text] {
+  width: 100%;
+  padding: 13px 14px;
+  font: inherit;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input[type=text]:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 10px var(--neon-soft);
+  outline: none;
+}
+.meter { height: 10px; border-radius: 5px; background: var(--line); margin: 14px 0 8px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--alert); transition: width .3s, background .3s; }
+.out { font-size: 15px; color: var(--mute); margin: 0; }
+
+.code {
+  background: var(--panel);
+  color: var(--panelink);
+  border-radius: 10px;
+  padding: 14px;
+  font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.code mark { background: var(--alert); color: #fff; border-radius: 3px; padding: 0 3px; }
+.code mark.ok { background: var(--ok); }
+
+/* ---------- Timeline ---------- */
+.tl { list-style: none; padding: 0; margin: 0 0 0 22px; border-left: 3px solid var(--acc); }
+.tl li { padding: 0 0 24px 24px; position: relative; }
+.tl li:last-child { padding-bottom: 0; }
+.tl li::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--acc);
+  box-shadow: 0 0 8px var(--neon-soft);
+}
+.tl b { font: 800 19px "Bricolage Grotesque", sans-serif; }
+
+/* ---------- Footer ---------- */
+footer {
+  background: linear-gradient(180deg, #2B1B4E, var(--panel));
+  color: var(--panelink);
+  border-top: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 22px 22px 0 0;
+  padding: 58px 32px;
+  margin-top: 34px;
+}
+footer h2 { border: 0; padding: 0; font-size: clamp(32px, 5vw, 50px); }
+footer .lead { color: #D4C8EC; }
+footer .btn { background: transparent; border-color: rgba(255, 255, 255, .75); color: #fff; }
+footer .btn:hover { background: rgba(192, 132, 252, .16); border-color: #D8B4FE; box-shadow: 0 0 14px rgba(192, 132, 252, .45); }
+footer .btn.p { background: #fff; color: var(--panel); border-color: #fff; }
+footer .btn.p:hover { background: var(--accbg); color: var(--panel); border-color: #D8B4FE; }
+
+/* ---------- Evidence screenshots ---------- */
+.shots { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px -22px rgba(36, 25, 61, 0.35);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+figure:hover {
+  transform: translateY(-4px);
+  background: #FCF9FF;
+  border-color: var(--neon);
+  box-shadow:
+    0 0 14px var(--neon-soft),
+    0 0 28px var(--neon-outer),
+    0 14px 28px -18px rgba(36, 25, 61, 0.4);
+}
+figure img { display: block; width: 100%; height: auto; }
+
+figcaption { padding: 15px 18px; font-size: 15px; }
+figcaption b { display: block; font: 800 18px "Bricolage Grotesque", sans-serif; margin-bottom: 3px; }
+
+/* ---------- Carousel ---------- */
+.slides { position: relative; }
+.slide { display: none; }
+.slide.active { display: block; }
+.slides img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+.slides img:hover { opacity: .92; }
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(33, 21, 59, .72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .22);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  z-index: 2;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.arrow:hover {
+  background: var(--acc);
+  box-shadow: 0 0 12px var(--neon-soft);
+  transform: translateY(-50%) scale(1.06);
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(33, 21, 59, .78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 10px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rd::after, .meter i, summary::after, .live::before, a, .card, .feat, .siem, figure, details, input[type=text], .arrow { transition: none; animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- ================= NAV ================= -->
+  <nav>
+    <div class="brand">
+      <img src="images/passportpic.png" alt="Tania Shah" class="avatar">
+      <span>Tania Shah</span>
+    </div>
+    <a href="#about">About</a>
+    <a href="#wazuh">Wazuh project</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#demos">Demos</a>
+    <a href="#contact">Contact</a>
+    <button id="themeToggle" class="theme-toggle" type="button">
+    🌙 Dark Mode
+</button>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="about">
+    <div>
+      <span class="badge">BS Computer Science · Threat Detection &amp; Lab Verification</span>
+      <h1>I spot <span class="rd" style="--d:.4s" tabindex="0" role="button" aria-label="Reveal text">weak spots</span> and prove <span class="rd" style="--d:1.1s" tabindex="0" role="button" aria-label="Reveal text">fixes</span> first.</h1>
+      <p class="lead">Hi, I’m Tania Shah, a CS graduate who backs every claim with lab evidence: Wazuh SIEM alerts, traffic analysis and SQL security.</p>
+
+      <div class="btns">
+        <a class="btn p" href="#wazuh">See Wazuh proof</a>
+        <a class="btn" href="#evidence">Lab evidence</a>
+        <a class="btn" href="TANIA.pdf" download>Download CV</a>
+      </div>
+
+      <ul class="proof">
+        <li><b>3</b> documented labs</li>
+        <li><b>15</b> lab screenshots</li>
+        <li>Wazuh · Wireshark · Shodan</li>
+      </ul>
+
+      <p class="links">
+        <a href="https://github.com/shah-prog">GitHub</a>
+        <a href="https://www.linkedin.com/in/tania-shah-86226b29a/">LinkedIn</a>
+        <a href="#demos">Try the SQL fix demo →</a>
+      </p>
+    </div>
+
+    <div class="siem" aria-label="Example of a security alert dashboard">
+      <h3>Security alerts <span class="live">Lab simulation</span></h3>
+      <div class="sum">
+        <div><strong>3</strong>Agents</div>
+        <div><strong>128</strong>Events</div>
+        <div><strong>4</strong>Alerts</div>
+      </div>
+      <a class="al" href="#evidence"><span class="lv hi">12</span><span>Multiple failed SSH logins<small>Brute-force detected</small></span><small>auth</small></a>
+      <a class="al" href="#evidence"><span class="lv md">7</span><span>File integrity change<small>/etc/passwd modified</small></span><small>FIM</small></a>
+      <a class="al" href="#evidence"><span class="lv md">6</span><span>New user account created<small>Windows agent</small></span><small>audit</small></a>
+      <a class="al" href="#evidence"><span class="lv lo">3</span><span>Successful login<small>Expected admin user</small></span><small>auth</small></a>
+      <p class="panelnote">Click an alert to see the lab evidence.</p>
+    </div>
+  </header>
+
+  <!-- ================= WAZUH PROJECT ================= -->
+  <section id="wazuh">
+    <h2>Featured project: Wazuh SIEM</h2>
+    <p class="sub">Built to stand out through verification: real log collection, rule tuning, and actionable alerts rather than raw noise.</p>
+
+    <div class="feat">
+      <span class="badge">Final project · Verified setup</span>
+      <h3>Threat detection with Wazuh</h3>
+      <p>I set up Wazuh, an open-source security platform, to watch machines in my lab and alert me when something suspicious happens.</p>
+
+      <div class="cols">
+        <div>
+          <h4>What I built</h4>
+          <ul>
+            <li>Wazuh server and dashboard</li>
+            <li>Agents on Linux and Windows machines</li>
+            <li>Log collection and alert rules</li>
+          </ul>
+        </div>
+        <div>
+          <h4>What it detects</h4>
+          <ul>
+            <li>Failed and brute-force logins</li>
+            <li>File integrity changes</li>
+            <li>Vulnerabilities and misconfigurations</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Why it stands out</h4>
+          <p>Turns high-volume raw logs into clear, prioritized alerts, showing how I separate real signals from routine lab noise.</p>
+        </div>
+      </div>
+
+      <div class="tags" style="margin-top:20px">
+        <span class="tag">Wazuh</span>
+        <span class="tag">SIEM</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Log analysis</span>
+        <span class="tag">Incident response</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="sub">Practical capabilities backed by lab testing, packet inspection, and structured verification.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Security tools</h3>
+        <div class="tags">
+          <span class="tag">Wazuh</span><span class="tag">Nmap</span><span class="tag">Wireshark</span>
+          <span class="tag">Shodan</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Kali Linux</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Databases</h3>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">Queries and joins</span>
+          <span class="tag">SQL injection</span><span class="tag">Secure queries</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Foundations</h3>
+        <div class="tags">
+          <span class="tag">Computer networks</span><span class="tag">TCP/IP and DNS</span>
+          <span class="tag">Linux and Windows</span><span class="tag">Programming</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Concepts</h3>
+        <div class="tags">
+          <span class="tag">OWASP Top 10</span><span class="tag">Encryption and hashing</span>
+          <span class="tag">CIA triad</span><span class="tag">Vulnerability reports</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MORE PROJECTS ================= -->
+  <section id="projects">
+    <h2>More projects</h2>
+    <p class="sub">Active testing was done in labs I control. Shodan results are passive, publicly indexed data.</p>
+
+    <details open>
+      <summary><span>SQL and database security<small>SQL, SQL injection, DVWA</small></span></summary>
+      <div class="cols">
+        <div><h4>Problem</h4><p>Databases hold the most valuable data, so I wanted to understand how they are attacked and defended.</p></div>
+        <div><h4>What I did</h4><p>Practised SQL queries, then tested SQL injection on DVWA and learned the parameterized query that stops it.</p></div>
+        <div><h4>Result</h4><p>I can read a vulnerable query and explain the fix.</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Network scanning<small>Nmap</small></span></summary>
+      <div class="cols">
+        <div><h4>Problem</h4><p>Find which services a lab machine exposes.</p></div>
+        <div><h4>What I did</h4><p>Ran host discovery and service detection, then ranked the risks in a short report.</p></div>
+        <div><h4>Result</h4><p>A clear list of open ports and how to close them.</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Packet analysis<small>Wireshark</small></span></summary>
+      <div class="cols">
+        <div><h4>Problem</h4><p>Understand what travels over a network.</p></div>
+        <div><h4>What I did</h4><p>Captured traffic and compared HTTP with HTTPS.</p></div>
+        <div><h4>Result</h4><p>Saw why unencrypted logins are unsafe.</p></div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Passive reconnaissance<small>Shodan, OSINT</small></span></summary>
+      <div class="cols">
+        <div><h4>Problem</h4><p>See what an internet-facing server reveals to anyone, without touching it.</p></div>
+        <div><h4>What I did</h4><p>Used Shodan to look up publicly indexed data: open ports, service banners, SSL certificate and web technologies.</p></div>
+        <div><h4>Result</h4><p>Learned how much attackers can learn from search alone, and why closing unused ports matters.</p></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= EVIDENCE ================= -->
+  <section id="evidence">
+    <h2>Evidence: screenshots of my work</h2>
+    <p class="sub">Direct proof from my lab: each carousel documents real configurations, captures, and findings.</p>
+
+    <div class="shots">
+
+      <!-- Wazuh carousel -->
+      <figure class="slider">
+        <div class="slides">
+          <a href="images/wazuh.jpeg" target="_blank" class="slide active" data-title="Wazuh dashboard" data-note="Server running and showing overall security status."><img src="images/wazuh.jpeg" alt="Wazuh dashboard"></a>
+          <a href="images/wazuh2.jpeg" target="_blank" class="slide" data-title="Wazuh agents" data-note="Linux and Windows agents connected to the server."><img src="images/wazuh2.jpeg" alt="Wazuh agents"></a>
+          <a href="images/wazuh3.jpeg" target="_blank" class="slide" data-title="Alerts detected" data-note="Events such as failed logins and file changes."><img src="images/wazuh3.jpeg" alt="Wazuh alerts"></a>
+          <a href="images/wazuh4.jpeg" target="_blank" class="slide" data-title="Alerts detected" data-note="Events such as failed logins and file changes."><img src="images/wazuh4.jpeg" alt="Wazuh alerts"></a>
+          <a href="images/wazuh5.jpeg" target="_blank" class="slide" data-title="Alerts detected" data-note="Events such as failed logins and file changes."><img src="images/wazuh5.jpeg" alt="Wazuh alerts"></a>
+          <a href="images/wazuh6.jpeg" target="_blank" class="slide" data-title="Alerts detected" data-note="Events such as failed logins and file changes."><img src="images/wazuh6.jpeg" alt="Wazuh alerts"></a>
+          <a href="images/wazuh7.jpeg" target="_blank" class="slide" data-title="Alerts detected" data-note="Events such as failed logins and file changes."><img src="images/wazuh7.jpeg" alt="Wazuh alerts"></a>
+
+          <button class="arrow prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+          <button class="arrow next" type="button" aria-label="Next screenshot">&#10095;</button>
+          <span class="counter">1 / 7</span>
+        </div>
+        <figcaption><b>Wazuh dashboard</b>Server running and showing overall security status.</figcaption>
+      </figure>
+
+      <!-- Wireshark carousel -->
+      <figure class="slider">
+        <div class="slides">
+          <a href="images/wireshark1.png" target="_blank" class="slide active" data-title="Suspicious traffic capture" data-note="The full capture loaded in Wireshark: DNS, TCP and HTTP packets."><img src="images/wireshark1.png" alt="Wireshark capture overview"></a>
+          <a href="images/wireshark2.png" target="_blank" class="slide" data-title="Packet details" data-note="Inspecting the IP header of a single packet."><img src="images/wireshark2.png" alt="Wireshark packet details"></a>
+          <a href="images/wireshark3.png" target="_blank" class="slide" data-title="DNS analysis" data-note="Filtered by DNS to see which domains the host looked up."><img src="images/wireshark3.png" alt="Wireshark DNS filter"></a>
+          <a href="images/wireshark4.png" target="_blank" class="slide" data-title="Unencrypted login (HTTP POST)" data-note="A login sent over HTTP, with the username and password visible in plain text."><img src="images/wireshark4.png" alt="Wireshark HTTP POST login"></a>
+          <a href="images/wireshark5.png" target="_blank" class="slide" data-title="Endpoints and traffic by IP" data-note="Filtered by one IP and checked which hosts exchanged the most data."><img src="images/wireshark5.png" alt="Wireshark endpoints"></a>
+
+          <button class="arrow prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+          <button class="arrow next" type="button" aria-label="Next screenshot">&#10095;</button>
+          <span class="counter">1 / 5</span>
+        </div>
+        <figcaption><b>Suspicious traffic capture</b>The full capture loaded in Wireshark: DNS, TCP and HTTP packets.</figcaption>
+      </figure>
+
+      <!-- Shodan carousel -->
+      <figure class="slider">
+        <div class="slides">
+          <a href="images/sh1.png" target="_blank" class="slide active" data-title="Shodan search result" data-note="Searched a hostname and found the indexed host, with its IP, location and hosting provider."><img src="images/sh1.png" alt="Shodan search result for a hostname"></a>
+          <a href="images/sh2.png" target="_blank" class="slide" data-title="Technologies and service banners" data-note="Web technologies detected on the site, plus an FTP banner and SSL certificate details."><img src="images/sh2.png" alt="Shodan web technologies and SSL certificate"></a>
+          <a href="images/sh3.png" target="_blank" class="slide" data-title="Host details and open ports" data-note="General information (country, ISP, ASN) and the list of open ports on the host."><img src="images/sh3.png" alt="Shodan host details and open ports"></a>
+
+          <button class="arrow prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+          <button class="arrow next" type="button" aria-label="Next screenshot">&#10095;</button>
+          <span class="counter">1 / 3</span>
+        </div>
+        <figcaption><b>Shodan search result</b>Searched a hostname and found the indexed host, with its IP, location and hosting provider.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ================= DEMOS ================= -->
+  <section id="demos">
+    <h2>Try it yourself</h2>
+    <p class="sub">Interactive proof that runs locally in your browser. Nothing is sent or stored.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Password checker</h3>
+        <label for="pw"><b>Type a test password</b></label><br>
+        <input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="Try correct-horse-battery">
+        <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+        <p class="out" id="out" aria-live="polite">Waiting for input.</p>
+      </div>
+
+      <div class="card">
+        <h3>SQL injection explained</h3>
+        <label for="u"><b>Type a username</b></label><br>
+        <input id="u" type="text" autocomplete="off" spellcheck="false" value="tania">
+        <div class="code" id="q"></div>
+        <p class="out" id="qo" aria-live="polite"></p>
+        <div class="btns" style="margin-top:12px">
+          <button class="btn" id="try" type="button">Try a malicious input</button>
+          <button class="btn" id="toggleSafe" type="button" aria-pressed="false">Show parameterized fix</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEARNING PATH ================= -->
+  <section id="practice">
+    <h2>Learning path</h2>
+    <p class="sub">How my academic foundation and hands-on practice are building toward industry readiness.</p>
+    <ul class="tl">
+      <li><b>BS Computer Science</b><br>Recently graduated with a Bachelor's degree in Computer Science.</li>
+      <li><b>Wazuh SIEM project</b><br>Configured and tested a Wazuh-based security monitoring lab for Windows authentication event monitoring</li>
+      <li><b>SQL and security tools</b><br>Developing SQL skills and practicing cybersecurity fundamentals through hands-on labs and platforms such as TryHackMe.</li>
+      <li><b>Next: CompTIA Security+</b><br>Planned certification to strengthen foundational cybersecurity knowledge.</li>
+    </ul>
+  </section>
+
+</div>
+
+<!-- ================= CONTACT ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let’s work together.</h2>
+    <p class="lead">I’m looking for an entry-level role or internship in security monitoring, SOC or penetration testing.</p>
+    <div class="btns">
+      <a class="btn p" href="mailto:taniashah18210@gmail.com">taniashah18210@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/tania-shah-86226b29a/">LinkedIn</a>
+      <a class="btn" href="https://github.com/shah-prog">GitHub</a>
+    </div>
+    <p class="hint" style="color:#C2B4DF">All active testing shown here was done in authorized lab environments.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Redacted text reveal ---------- */
+var rds = document.querySelectorAll('.rd');
+
+function tog(e) {
+  if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  e.currentTarget.style.setProperty('--d', '0s');
+  e.currentTarget.classList.toggle('open');
+}
+
+rds.forEach(function (r) {
+  r.addEventListener('click', tog);
+  r.addEventListener('keydown', tog);
+});
+
+setTimeout(function () {
+  rds.forEach(function (r) { r.classList.add('open'); });
+}, 500);
+
+/* ---------- Password checker ---------- */
+var pw = document.getElementById('pw');
+var bar = document.getElementById('bar');
+var out = document.getElementById('out');
+
+pw.addEventListener('input', function () {
+  var v = pw.value;
+  if (!v) {
+    bar.style.width = '0';
+    out.textContent = 'Waiting for input.';
+    return;
+  }
+
+  var pool = 0;
+  if (/[a-z]/.test(v)) pool += 26;
+  if (/[A-Z]/.test(v)) pool += 26;
+  if (/\d/.test(v)) pool += 10;
+  if (/[^A-Za-z0-9]/.test(v)) pool += 32;
+
+  var bits = Math.round(v.length * Math.log2(pool));
+  if (/^(password|123456|qwerty|admin|letmein)/i.test(v)) bits = Math.min(bits, 12);
+
+  var l = bits < 28 ? ['Very weak', '#E5322D', 15]
+        : bits < 45 ? ['Weak', '#E08A00', 35]
+        : bits < 65 ? ['Fair', '#D9B100', 60]
+        : bits < 85 ? ['Strong', '#2E9E5B', 82]
+        :             ['Very strong', '#2E9E5B', 100];
+
+  bar.style.width = l[2] + '%';
+  bar.style.background = l[1];
+  out.textContent = l[0] + ': about ' + bits + ' bits of entropy. ' +
+    (bits < 45
+      ? 'Longer passphrases beat short complex ones.'
+      : 'A passphrase of 4+ random words is easy to remember and hard to guess.');
+});
+
+/* ---------- SQL injection demo ---------- */
+var u = document.getElementById('u');
+var q = document.getElementById('q');
+var qo = document.getElementById('qo');
+var toggleSafe = document.getElementById('toggleSafe');
+var safeMode = false;
+
+function esc(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+}
+
+function draw() {
+  var v = u.value;
+  var bad = /'/.test(v);
+
+  if (safeMode) {
+    q.innerHTML = 'SELECT * FROM users WHERE name = <mark class="ok">?</mark>;\n-- Bound parameter: [' + esc(JSON.stringify(v)) + ']';
+    qo.textContent = 'Safe! The database keeps the SQL command and user input separate, so quotes cannot change the query logic.';
+  } else {
+    q.innerHTML = "SELECT * FROM users WHERE name = '" +
+      (bad ? '<mark>' + esc(v) + '</mark>' : esc(v)) + "';";
+    qo.textContent = bad
+      ? 'The quote closes the string early, so the input becomes part of the SQL command. Click "Show parameterized fix" to see how to block it.'
+      : 'Normal input. The query looks only for this one user.';
+  }
+}
+
+u.addEventListener('input', draw);
+document.getElementById('try').addEventListener('click', function () {
+  u.value = "' OR '1'='1";
+  draw();
+});
+toggleSafe.addEventListener('click', function () {
+  safeMode = !safeMode;
+  toggleSafe.classList.toggle('safe-active', safeMode);
+  toggleSafe.setAttribute('aria-pressed', String(safeMode));
+  toggleSafe.textContent = safeMode ? 'Show vulnerable query' : 'Show parameterized fix';
+  draw();
+});
+draw();
+
+/* ---------- Screenshot carousels ---------- */
+document.querySelectorAll('.slider').forEach(function (slider) {
+  var slides = slider.querySelectorAll('.slide');
+  var counter = slider.querySelector('.counter');
+  var cap = slider.querySelector('figcaption');
+  var i = 0;
+
+  function show(n) {
+    slides[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+
+    var s = slides[i];
+    s.classList.add('active');
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+
+    if (s.dataset.title) {
+      cap.innerHTML = '<b>' + s.dataset.title + '</b>' + s.dataset.note;
+    }
+  }
+
+  slider.querySelector('.next').addEventListener('click', function () { show(i + 1); });
+  slider.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
+  show(0);
+});
+
+/* ---------- Highlight current nav section ---------- */
+var navLinks = document.querySelectorAll('nav a');
+var navTargets = [];
+navLinks.forEach(function (a) {
+  var t = document.querySelector(a.getAttribute('href'));
+  if (t) navTargets.push([a, t]);
+});
+
+function spy() {
+  var y = window.scrollY + 140;
+  var cur = null;
+  navTargets.forEach(function (p) {
+    if (p[1].getBoundingClientRect().top + window.scrollY <= y) cur = p[0];
+  });
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+    cur = navTargets[navTargets.length - 1][0];
+  }
+  navLinks.forEach(function (a) { a.classList.toggle('on', a === cur); });
+}
+window.addEventListener('scroll', spy, { passive: true });
+spy();
+
+/* ---------- Dark Mode Toggle ---------- */
+
+const themeToggle = document.getElementById("themeToggle");
+
+// Load saved theme
+const savedTheme = localStorage.getItem("preferredTheme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Toggle theme
+themeToggle.addEventListener("click", function () {
+
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    themeToggle.textContent = isDark
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
+    localStorage.setItem(
+        "preferredTheme",
+        isDark ? "dark" : "light"
+    );
+
+});
+</script>
+
+</body>
+</html>
+
